@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="movie-page">
+    <div class="movie-backdrop">
+        {% if movie.poster %}
+        <img src="{{ movie.poster }}" alt="" class="backdrop-img">
+        {% endif %}
+        <div class="backdrop-fade"></div>
+    </div>
+
+    <div class="movie-detail">
+        <div class="detail-poster">
+            {% if movie.poster %}
+            <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+            {% else %}
+            <div class="no-poster-lg">🎬</div>
+            {% endif %}
+        </div>
+        <div class="detail-info">
+            <a href="javascript:history.back()" class="back-link">← Назад</a>
+            <h1 class="detail-title">{{ movie.title }}</h1>
+            <p class="detail-desc">{{ movie.description }}</p>
+            <a href="/categories" class="cta-btn cta-sm">Більше фільмів</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

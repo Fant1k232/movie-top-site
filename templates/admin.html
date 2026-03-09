@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header admin-top-header">
+    <div>
+        <p class="page-label">Панель керування</p>
+        <h2 class="page-title">Адмін</h2>
+    </div>
+    <form action="/admin/logout" method="POST">
+        <button type="submit" class="btn-logout">Вийти →</button>
+    </form>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for cat, message in messages %}
+      <div class="flash flash-{{ cat }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="admin-grid">
+
+  <!-- Categories -->
+  <div class="admin-card">
+    <div class="admin-card-header">
+      <h3>📂 Категорії</h3>
+    </div>
+
+    <form class="quick-add-form" action="/admin/category/add" method="POST">
+      <input type="text" name="name" placeholder="Нова категорія...">
+      <button type="submit" class="btn-add">Додати</button>
+    </form>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Назва</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for cat in categories %}
+        <tr>
+          <td class="id-cell">{{ cat.id }}</td>
+          <td>{{ cat.name }}</td>
+          <td class="actions-cell">
+            <form action="/admin/category/delete/{{ cat.id }}" method="POST"
+                  onsubmit="return confirm('Видалити категорію разом з усіма фільмами?')">
+              <button type="submit" class="btn-icon btn-del" title="Видалити">✕</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Movies -->
+  <div class="admin-card admin-card-wide">
+    <div class="admin-card-header">
+      <h3>🎬 Фільми</h3>
+      <a href="/admin/movie/add" class="btn-add">+ Додати фільм</a>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Постер</th><th>Назва</th><th>Категорія</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for m in movies %}
+        <tr>
+          <td class="id-cell">{{ m.id }}</td>
+          <td>
+            {% if m.poster %}
+              <img src="{{ m.poster }}" class="thumb" alt="">
+            {% else %}<span class="no-thumb">—</span>{% endif %}
+          </td>
+          <td class="title-cell">{{ m.title }}</td>
+          <td><span class="badge">{{ m.category_name or '—' }}</span></td>
+          <td class="actions-cell">
+            <a href="/admin/movie/edit/{{ m.id }}" class="btn-icon btn-edit" title="Редагувати">✎</a>
+            <form action="/admin/movie/delete/{{ m.id }}" method="POST" style="display:inline"
+                  onsubmit="return confirm('Видалити фільм?')">
+              <button type="submit" class="btn-icon btn-del" title="Видалити">✕</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

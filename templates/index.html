@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-gradient"></div>
+    </div>
+    <div class="hero-content">
+        <p class="hero-label">Ласкаво просимо</p>
+        <h1 class="hero-title">Кіно, яке<br><em>захоплює</em></h1>
+        <p class="hero-sub">Відкрийте найкращі фільми, відібрані за жанрами.</p>
+        <a href="/categories" class="cta-btn">
+            <span>Переглянути каталог</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+    </div>
+    <div class="hero-decoration">
+        <div class="deco-ring ring-1"></div>
+        <div class="deco-ring ring-2"></div>
+        <div class="deco-ring ring-3"></div>
+    </div>
+</section>
+
+{% endblock %}
